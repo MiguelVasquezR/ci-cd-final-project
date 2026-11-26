@@ -1,4 +1,4 @@
-name: Flujo de trabajo de CI
+name: CI workflow
 on:
   push:
     branches: ["main"]
@@ -13,12 +13,12 @@ jobs:
       - name: Check out
         uses: actions/checkout@v3
 
-      - name: Configurar Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
-      - name: Instalar dependencias
+      - name: Install dependencies
         run: npm ci
 
       - name: Lint with ESLint
