@@ -1,6 +1,7 @@
 apiVersion: tekton.dev/v1beta1
 kind: Task
-name: cleanup
+metadata:
+  name: cleanup
 spec:
   description: This task will clean up a workspace by deleting all the files.
   workspaces:
@@ -35,7 +36,8 @@ spec:
 ---
 apiVersion: tekton.dev/v1beta1
 kind: Task
-name: jest-test
+metadata:
+  name: jest-test
 spec:
   workspaces:
     - name: source
@@ -56,11 +58,11 @@ spec:
         echo "Running Jest tests..."
         npm test $(params.args)
 
-
 ---
 apiVersion: tekton.dev/v1beta1
 kind: Task
-name: eslint
+metadata:
+  name: eslint
 spec:
   workspaces:
     - name: source
